@@ -10,6 +10,10 @@ import (
 func ParseDocument(src []byte) (*FrontMatter, string, error) {
 	var fm FrontMatter
 
+	// A leading UTF-8 byte order mark would stop the front matter delimiter
+	// from being recognised, so the whole block would leak into the body.
+	src = bytes.TrimPrefix(src, []byte("\xef\xbb\xbf"))
+
 	body, err := frontmatter.Parse(bytes.NewReader(src), &fm)
 	if err != nil {
 		return nil, "", fmt.Errorf("parse frontmatter: %w", err)
