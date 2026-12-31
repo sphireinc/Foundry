@@ -11,6 +11,7 @@ import (
 
 	foundryconfig "github.com/sphireinc/foundry/internal/config"
 	"github.com/sphireinc/foundry/internal/consts"
+	"github.com/sphireinc/foundry/internal/i18n"
 	"github.com/sphireinc/foundry/internal/safepath"
 )
 
@@ -427,6 +428,8 @@ func validateTemplateParsing(root string, add func(severity, path, message strin
 		"pluginSlot": func(string) template.HTML {
 			return ""
 		},
+		"t":          i18n.Translate,
+		"formatDate": i18n.FormatDate,
 	}).ParseFiles(files...)
 	if err != nil {
 		add("error", filepath.Join(root, "layouts"), fmt.Sprintf("invalid template parse: %v", err))
